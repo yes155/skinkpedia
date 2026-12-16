@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-010-skink-health-hero.webp"
 hero_alt: "Healthy skink during a non-invasive health and body-condition check"
+date_published: 2026-02-05
+date_modified: 2026-07-16
 ---
 
 # Skink Health Guide: Shedding, Weight, Mites, Respiratory Issues & Vet Signs

@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-005-skink-diet-hero.webp"
 hero_alt: "Skink beside a varied species-appropriate feeding plate"
+date_published: 2026-01-26
+date_modified: 2026-07-11
 ---
 
 # What Do Skinks Eat? Diet, Feeding & Nutrition by Species

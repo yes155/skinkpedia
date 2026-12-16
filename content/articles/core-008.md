@@ -9,6 +9,8 @@ template: "Buying Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-008-skink-cost-buying-hero.webp"
 hero_alt: "Healthy captive-bred skink being evaluated before purchase"
+date_published: 2026-02-01
+date_modified: 2026-07-14
 ---
 
 # Skink Cost & Buying Guide: Prices, Breeders and What to Check First

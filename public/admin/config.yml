@@ -1,0 +1,84 @@
+# Skinkpedia editor (Decap CMS). Opens at <your site address>/admin/
+#
+# base_url is the shared GitHub login service (the same one used for every site).
+
+backend:
+  name: github
+  repo: yes155/skinkpedia
+  branch: main
+  base_url: https://myaxolotl-cms-login.f-abdullah79.workers.dev
+  auth_endpoint: /auth
+
+local_backend: true
+
+# Every save becomes a draft pull request. Publishing = merging it, which
+# rebuilds the site. Nothing goes live until you click Publish.
+publish_mode: editorial_workflow
+
+media_folder: public/assets/images
+public_folder: /assets/images
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.page_id}}"
+    identifier_field: title
+    summary: "{{page_id}} / {{title}}"
+    sortable_fields: ["page_id", "title", "date_modified"]
+    view_groups:
+      - label: Section
+        field: section
+      - label: Tier
+        field: tier
+    fields:
+      - { label: Title (H1 and search title), name: title, widget: string, hint: "Keep under about 65 characters so Google does not cut it off." }
+      - { label: Meta description, name: meta_description, widget: text, required: false, hint: "Leave empty to generate one automatically from the first paragraph. If you write one, use 105 to 165 characters: the build fails above 165." }
+      - { label: Page ID, name: page_id, widget: string, hint: "Unique ID such as PET-006. Do NOT change it on existing articles." }
+      - { label: URL path, name: url, widget: string, hint: "e.g. /pet-skinks/fire-skink/. Starts and ends with /. Do NOT change it on existing articles: it changes the live address." }
+      - { label: Parent page ID, name: parent_id, widget: string, hint: "The Page ID of the hub this page belongs to, e.g. CORE-002." }
+      - label: Tier
+        name: tier
+        widget: select
+        options: ["Core", "Outer", "Satellite"]
+      - { label: Section, name: section, widget: string, hint: "Copy the exact wording used by sibling articles, e.g. Pet Species." }
+      - label: Template
+        name: template
+        widget: select
+        options:
+          - "Article / Care Guide"
+          - "Species / Taxonomy Guide"
+          - "Pillar / Hub"
+          - "Species / Regional Guide"
+          - "Buying Guide"
+          - "Recipe"
+      - { label: Author, name: author, widget: string, default: "Farrukh Abdullah" }
+      - label: Hero image
+        name: hero_image
+        widget: image
+        media_folder: /public/assets/images/heroes
+        public_folder: /assets/images/heroes
+        hint: "Upload a .webp image, 1600 x 900. Each article needs its OWN hero image or the build check fails."
+      - { label: Hero image description (alt text), name: hero_alt, widget: string }
+      - label: First published
+        name: date_published
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: Last updated
+        name: date_modified
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        hint: "Set this to today whenever you make a real change. It appears on the page and in Google data."
+      - label: Article text (Markdown)
+        name: body
+        widget: markdown
+        modes: ["raw", "rich_text"]
+        hint: "Starts in plain Markdown mode, which keeps tables and links exactly as written. The visual mode can reformat tables, so use it only for light edits."

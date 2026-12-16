@@ -1,5 +1,5 @@
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 import re, json, shutil
 import yaml
 import mistune
@@ -208,6 +208,20 @@ def date_dict(published, modified):
         'date_published_display': date_display(published),
         'date_modified_display': date_display(modified),
     }
+
+
+def coerce_date(value):
+    """Accept a YAML date, a datetime or an ISO string; return a date or None."""
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if value:
+        try:
+            return date.fromisoformat(str(value).strip()[:10])
+        except ValueError:
+            return None
+    return None
 
 
 def article_dates(index):
@@ -444,8 +458,13 @@ def build():
     for idx, f in enumerate(article_files):
         fm, body = split_frontmatter(f.read_text(encoding='utf-8'))
         fm['body_md'] = body
-        fm['description'] = description_from(body, fm['title'])
-        fm['dates'] = article_dates(idx)
+        # Optional manual meta description (CMS field); otherwise auto-generated.
+        manual_desc = str(fm.get('meta_description') or '').strip()
+        fm['description'] = manual_desc or description_from(body, fm['title'])
+        # Real dates from the article file when present (CMS-managed); the old
+        # position-based placeholder only applies to files without dates.
+        pub, mod = coerce_date(fm.get('date_published')), coerce_date(fm.get('date_modified'))
+        fm['dates'] = date_dict(pub, mod) if pub and mod else article_dates(idx)
         pages[fm['page_id']] = fm
 
     children = {k: [] for k in pages}

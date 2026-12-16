@@ -9,6 +9,8 @@ template: "Pillar / Hub"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-001-skink-overview-hero.webp"
 hero_alt: "Representative skinks showing the diversity of the Scincidae family"
+date_published: 2026-01-18
+date_modified: 2026-07-07
 ---
 
 # Skink: What It Is, Types, Habitat, Size & Key Facts

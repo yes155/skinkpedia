@@ -227,6 +227,8 @@ def enrich_dist_entity_graph(dist: Path | None = None) -> dict:
     modified_by_url: dict[str, str] = {}
 
     for html_file in sorted(dist.rglob('index.html')):
+        if html_file.relative_to(dist).parts[0] == 'admin':
+            continue  # editor page, not content
         soup = BeautifulSoup(html_file.read_text(encoding='utf-8'), 'html.parser')
         script = soup.find('script', attrs={'type': 'application/ld+json'})
         if not script:

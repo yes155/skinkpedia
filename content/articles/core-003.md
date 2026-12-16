@@ -9,6 +9,8 @@ template: "Pillar / Hub"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-003-skink-care-hero.webp"
 hero_alt: "Healthy skink in an enclosure with heating, substrate, shelter and water"
+date_published: 2026-01-22
+date_modified: 2026-07-09
 ---
 
 # Skink Care Guide: Housing, Diet, Heating, Humidity & Health
