@@ -21,7 +21,7 @@ try:
 except Exception as e:
     errors.append(f'entity graph enrichment failed: {e}')
 
-index_files=list(DIST.rglob('index.html'))
+index_files=[f for f in DIST.rglob('index.html') if f.relative_to(DIST).parts[0] != 'admin']  # /admin/ is the editor, not content
 canonicals=[]; titles=[]; descs=[]
 article_schema=0; recipe_schema=0; breadcrumb_schema=0; profile_schema=0
 

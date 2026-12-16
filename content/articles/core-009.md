@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-009-skink-handling-bites-hero.webp"
 hero_alt: "Skink being supported calmly with both hands during safe handling"
+date_published: 2026-02-03
+date_modified: 2026-07-15
 ---
 
 # Do Skinks Bite? Handling, Taming, Temperament & Body Language

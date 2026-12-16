@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-007-skink-growth-lifespan-hero.webp"
 hero_alt: "Juvenile and adult skinks illustrating growth and body-size differences"
+date_published: 2026-01-30
+date_modified: 2026-07-13
 ---
 
 # Skink Lifespan, Size & Growth: How Big and How Long Do Skinks Live?

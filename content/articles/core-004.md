@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-004-skink-enclosure-setup-hero.webp"
 hero_alt: "Skink enclosure with substrate, basking area, hides, lighting and water"
+date_published: 2026-01-24
+date_modified: 2026-07-10
 ---
 
 # Skink Enclosure Setup: Size, Substrate, Heating, UVB & Humidity

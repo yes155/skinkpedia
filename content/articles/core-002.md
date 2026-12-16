@@ -9,6 +9,8 @@ template: "Pillar / Hub"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-002-pet-skinks-hero.webp"
 hero_alt: "Popular pet skink species shown in separate appropriate captive environments"
+date_published: 2026-01-20
+date_modified: 2026-07-08
 ---
 
 # Pet Skinks: Best Species, Temperament, Cost & Ownership Guide

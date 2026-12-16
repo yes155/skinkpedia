@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 from PIL import Image
 import re, sys
 ROOT=Path(__file__).resolve().parents[1]; DIST=ROOT/'dist'
-html=list(DIST.rglob('*.html'))
+html=[f for f in DIST.rglob('*.html') if f.relative_to(DIST).parts[0] != 'admin']  # /admin/ is the editor, not content
 errs=[]
 article_pages=0; related_blocks=0; reference_pages=0; answer_blocks=0
 source_articles=list((ROOT/'content'/'articles').glob('*.md'))

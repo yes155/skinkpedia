@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-011-skink-supplies-hero.webp"
 hero_alt: "Essential skink enclosure, heating, lighting and feeding supplies"
+date_published: 2026-02-07
+date_modified: 2026-07-17
 ---
 
 # Skink Supplies Checklist: Enclosure, Heating, Lighting, Substrate & Feeding Gear

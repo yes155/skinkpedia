@@ -9,6 +9,8 @@ template: "Article / Care Guide"
 author: "Farrukh Abdullah"
 hero_image: "/assets/images/heroes/core-006-skink-enrichment-hero.webp"
 hero_alt: "Pet skink exploring tunnels, cover and enrichment in its enclosure"
+date_published: 2026-01-28
+date_modified: 2026-07-12
 ---
 
 # Skink Exercise & Enrichment: Safe Ways to Keep Pet Skinks Active
